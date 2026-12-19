@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f3f6;
+  --color-border: #e3e5eb;
+  --color-border-soft: #edeef2;
+  --color-accent: #6e56cf;
+  --color-accent-hi: #5a45b6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: #334155;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin scrollbars to match the SaaS feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cdd1da transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #cdd1da;
+  border-radius: 8px;
+}
+
+@keyframes slide-in-row {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in-row 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes flash-new {
+  0%,
+  40% {
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.flash-new {
+  animation: flash-new 2.4s ease-out;
+}
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-toast {
+  animation: toast-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes typing-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.dot-typing > span {
+  animation: typing-blink 1.1s infinite;
+}
+.dot-typing > span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.dot-typing > span:nth-child(3) {
+  animation-delay: 0.36s;
+}

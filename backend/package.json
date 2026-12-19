@@ -1,0 +1,17 @@
+{
+  "name": "issuetriage-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Small local API proxy for IssueTriage and Nango.",
+  "scripts": {
+    "dev": "node --env-file=.env server.mjs",
+    "start": "node --env-file=.env server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.2"
+  }
+}
