@@ -1,5 +1,21 @@
 # GitHub API integration for AI agents (Nango + Claude)
 
+## Verification Results & Local Setup
+
+Adapted from [`NangoHQ/github-api-integration`](https://github.com/NangoHQ/github-api-integration) (MIT License).
+
+Local checks run without API keys or OAuth tokens (Node v22.23.5):
+
+| Package | Check | Result |
+|---|---|---|
+| backend | `npm ci` | ✅ Pass |
+| backend | `node --check *.mjs` | ✅ Pass |
+| frontend | `npm ci` | ✅ Pass |
+| frontend | `npm run build` (`tsc -b && vite build`) | ✅ Pass (192.25 kB JS / 62.33 kB gzip) |
+| nango-integrations | `npm ci` | ❌ Fail: `package-lock.json` out of sync with `package.json` (missing `esbuild@0.28.2`) |
+
+To fix `nango-integrations`, run `npm install` in that folder to regenerate the lockfile.
+
 ![IssueTriage running against a live GitHub connection](./assets/hero.gif)
 
 A reference implementation of a GitHub API integration that an AI agent can drive. It builds IssueTriage, a small issue and pull request inbox where a Claude agent reads from and acts on GitHub through tools that are served by Nango.
