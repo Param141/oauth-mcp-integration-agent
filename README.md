@@ -1,5 +1,20 @@
 # GitHub API integration for AI agents (Nango + Claude)
 
+## Verification Results & Local Setup — Pipecat Phone Bots
+
+The phone bots are adapted from [`pipecat-ai/pipecat-examples`](https://github.com/pipecat-ai/pipecat-examples) (BSD-2-Clause License).
+
+Checked locally on Python 3.13.18:
+
+| Folder | Python files | `python -m compileall -q` | Time | `pyproject.toml` parsed |
+|---|---|---|---|---|
+| `exotel-chatbot` | 3 | Pass | 0.06s | 2/2 |
+| `twilio-chatbot` | 5 | Pass | 0.04s | 2/2 |
+| `phone-chatbot` | 15 | Pass | 0.05s | 6/6 |
+| **Total** | **23** | **Pass** | — | **10/10** |
+
+These checks cover only syntax and manifest parsing. No live API calls were made, dependencies were not installed, and imports were not checked.
+
 ## Verification Results & Local Setup
 
 Adapted from [`NangoHQ/github-api-integration`](https://github.com/NangoHQ/github-api-integration) (MIT License).
